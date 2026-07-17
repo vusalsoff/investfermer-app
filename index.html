@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnvestFermer - Kütləvi Maliyyələşdirmə Platforması</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Flags -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/6.6.6/css/flag-icons.min.css">
+    
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo"><i class="fa-solid fa-seedling"></i> İnvestFermer</a>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link" data-i18n="nav_home">Ana Səhifə</a>
+                <div class="dropdown">
+                    <span class="nav-link"><span data-i18n="nav_projects">Layihələr</span> <i class="fa-solid fa-chevron-down" style="font-size:0.8rem;"></i></span>
+                    <div class="dropdown-content">
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_1">Meyvə Bağları</a>
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_2">İstixanalar</a>
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_3">Heyvandarlıq</a>
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_4">Taxılçılıq</a>
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_5">Arıçılıq</a>
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_6">Üzümçülük</a>
+                        <a href="#projects" class="dropdown-item" data-i18n="drop_7">Orqanik Tərəvəzlər</a>
+                    </div>
+                </div>
+                <a href="#about" class="nav-link" data-i18n="nav_about">Haqqımızda</a>
+                <a href="#roadmap" class="nav-link" data-i18n="roadmap_title">Yol Xəritəsi</a>
+                <a href="#pricing" class="nav-link" data-i18n="nav_pricing">Qiymətlər</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-btn" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+                
+                <div class="lang-dropdown">
+                    <button class="btn btn-secondary lang-btn" id="lang-btn">
+                        <span class="fi fi-az" id="current-flag"></span> AZ
+                    </button>
+                    <div class="lang-menu" id="lang-menu">
+                        <div class="lang-option" onclick="changeLang('az')"><span class="fi fi-az"></span> AZ</div>
+                        <div class="lang-option" onclick="changeLang('en')"><span class="fi fi-gb"></span> EN</div>
+                        <div class="lang-option" onclick="changeLang('tr')"><span class="fi fi-tr"></span> TR</div>
+                        <div class="lang-option" onclick="changeLang('ru')"><span class="fi fi-ru"></span> RU</div>
+                    </div>
+                </div>
+
+                <div id="auth-buttons">
+                    <button class="btn btn-primary" onclick="openAuthModal()" data-i18n="nav_login">Daxil Ol</button>
+                </div>
+                <div id="user-profile" style="display: none; align-items: center; gap: 10px;">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="User" style="width:40px; height:40px; border-radius:50%; border:2px solid var(--primary);">
+                    <span id="user-name" style="font-weight:600;">İnvestor</span>
+                    <button class="icon-btn" onclick="logout()" style="width:30px; height:30px; font-size:0.9rem;"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+
+                <button class="hamburger" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <!-- 100% Reliable Image Source for Hero -->
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80" alt="Gözəl Təbiət və Ferma Mənzərəsi">
+        </div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-right">
+                <h1 data-i18n="hero_title">Kənd Təsərrüfatına İndi <span class="gradient-text">Yatırım Et</span></h1>
+                <p data-i18n="hero_desc">Şəhərdən ayrılmadan fermerlərlə ortaq olun. Məhsul satılsın, qazancınız bölünsün.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary" data-i18n="btn_invest">Layihələri Kəşf Et</a>
+                    <a href="#how-it-works" class="btn btn-secondary" data-i18n="btn_learn">Necə İşləyir?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section-padding" id="how-it-works">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 data-i18n="how_title">Sistem Necə İşləyir?</h2>
+                <p data-i18n="how_desc">Kütləvi maliyyələşdirmə ilə fermerə dəstək ol, qazancı bölüş.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3 data-i18n="step1_title">Layihə Seç</h3>
+                    <p style="color:var(--text-secondary);" data-i18n="step1_desc">Platformadakı aktiv əkin və ya heyvandarlıq layihələrindən birini seçin.</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3 data-i18n="step2_title">Yatırım Et</h3>
+                    <p style="color:var(--text-secondary);" data-i18n="step2_desc">Kiçik məbləğlərlə (məs: 500 AZN) toxum və gübrə xərclərinə ortaq olun.</p>
+                </div>
+                <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 data-i18n="step3_title">İzlə və Qazan</h3>
+                    <p style="color:var(--text-secondary);" data-i18n="step3_desc">Hər ay fotolarla inkişafı izləyin. Məhsul satılanda gəlirinizi alın.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Projects -->
+    <section class="section-padding" id="projects" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 data-i18n="projects_title">Aktiv Layihələr</h2>
+                <p data-i18n="projects_desc">Hazırda fond toplayan fermerlərimiz.</p>
+            </div>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-img-wrap">
+                        <div class="project-badge">12 Gün Qaldı</div>
+                        <img src="https://images.unsplash.com/photo-1528821128474-27f963b062bf?auto=format&fit=crop&w=800&q=80" alt="Gilas Bağı">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title" data-i18n="proj1_title">2 Hektar İntensiv Gilas Bağı</h3>
+                        <div class="project-farmer">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Fermer">
+                            <span data-i18n="proj1_farmer">Fermer: Əli Rzayev</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-stats">
+                                <span>30,000 AZN</span>
+                                <span>60% <span data-i18n="funded">yığılıb</span></span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" data-width="60%"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%" data-i18n="btn_join">Ortaq Ol</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-img-wrap">
+                        <div class="project-badge">5 Gün Qaldı</div>
+                        <img src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=800&q=80" alt="Pomidor İstixanası">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title" data-i18n="proj2_title">Orqanik Pomidor İstixanası</h3>
+                        <div class="project-farmer">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Fermer">
+                            <span data-i18n="proj2_farmer">Fermer: Vüsal Həsənov</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-stats">
+                                <span>12,500 AZN</span>
+                                <span>85% <span data-i18n="funded">yığılıb</span></span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%" data-i18n="btn_join">Ortaq Ol</button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-img-wrap">
+                        <div class="project-badge">20 Gün Qaldı</div>
+                        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=800&q=80" alt="Arıçılıq">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title" data-i18n="proj3_title">Arıçılıq Təsərrüfatı (100 pətək)</h3>
+                        <div class="project-farmer">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80" alt="Fermer">
+                            <span data-i18n="proj3_farmer">Fermer: Səməd Məmmədov</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-stats">
+                                <span>4,000 AZN</span>
+                                <span>40% <span data-i18n="funded">yığılıb</span></span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" data-width="40%"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%" data-i18n="btn_join">Ortaq Ol</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80" alt="Haqqımızda Ferma">
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <h2 data-i18n="about_title">Biz <span class="gradient-text">Kimik?</span></h2>
+                    <p data-i18n="about_desc" style="line-height:1.8; font-size:1.1rem;">İnvestFermer, şəhər sakinlərini və kəndli fermerləri bir araya gətirən innovativ aqro-investisiya platformasıdır. Biz təkcə kənd təsərrüfatının rəqəmsallaşmasına yox, eyni zamanda ölkənin qida təhlükəsizliyinə və fermerlərin rifahının yüksəlməsinə birbaşa dəstək oluruq. Hər bir layihəmiz dərin aqronomik analizdən keçirilir və sığortalanır, beləliklə sizin investisiyanız qorunur. Gələcəyə, sağlam və orqanik məhsullara bizimlə birgə sərmayə yatırın!</p>
+                    <ul class="pricing-list" style="margin-top:20px;">
+                        <li><i class="fa-solid fa-circle-check"></i> 100% Şəffaf və qanuni müqavilələr</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Ekspert aqronomların nəzarəti</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Aylıq inkişaf hesabatları</li>
+                        <li><i class="fa-solid fa-circle-check"></i> İllik zəmanətli minimum gəlir modeli</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="margin-top:10px;" data-i18n="btn_contact">Əlaqə</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="section-padding roadmap-section" id="roadmap" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 data-i18n="roadmap_title">İnkişaf Planı (Roadmap)</h2>
+                <p data-i18n="roadmap_desc">Gələcək hədəflərimiz və atacağımız addımlar.</p>
+            </div>
+            
+            <div class="roadmap-timeline">
+                <div class="rm-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="rm-dot"></div>
+                    <div class="rm-content">
+                        <h3 data-i18n="rm_1_t">Q1 2026: Platformanın İstifadəyə Verilməsi</h3>
+                        <p data-i18n="rm_1_d">Saytın beta versiyası və ilk 50 fermer.</p>
+                    </div>
+                </div>
+                <div class="rm-item" data-aos="fade-left" data-aos-delay="200">
+                    <div class="rm-dot"></div>
+                    <div class="rm-content">
+                        <h3 data-i18n="rm_2_t">Q2 2026: Mobil Tətbiq</h3>
+                        <p data-i18n="rm_2_d">iOS və Android üçün izləmə tətbiqinin buraxılması.</p>
+                    </div>
+                </div>
+                <div class="rm-item" data-aos="fade-right" data-aos-delay="300">
+                    <div class="rm-dot"></div>
+                    <div class="rm-content">
+                        <h3 data-i18n="rm_3_t">Q3 2026: Aqro-Dron İnteqrasiyası</h3>
+                        <p data-i18n="rm_3_d">Layihələrin dronlarla həftəlik monitorinqi.</p>
+                    </div>
+                </div>
+                <div class="rm-item" data-aos="fade-left" data-aos-delay="400">
+                    <div class="rm-dot"></div>
+                    <div class="rm-content">
+                        <h3 data-i18n="rm_4_t">Q4 2026: Qlobal Bazar</h3>
+                        <p data-i18n="rm_4_d">Xarici investorların layihələrə cəlb olunması.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-padding" id="pricing">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 data-i18n="pricing_title">Xidmət Haqqı</h2>
+                <p data-i18n="pricing_desc">İnvestisiya məbləğinə uyğun sərfəli paketlər.</p>
+            </div>
+            <div class="pricing-grid">
+                
+                <!-- Package 1 -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 data-i18n="price_b_title">Start İnvestor</h3>
+                    <div class="price-val">3% <span>/<span data-i18n="price_mo">yatırımdan</span></span></div>
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_b_f1">1,000 AZN-ə qədər yatırım</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_b_f2">3% Platforma komissiyası</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_b_f3">Aylıq hesabatlar</span></li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;" data-i18n="btn_choose">Seç</button>
+                </div>
+
+                <!-- Package 2 (Pro) -->
+                <div class="pricing-card pro" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-badge">Tövsiyə Edilir</div>
+                    <h3 data-i18n="price_p_title">Premium İnvestor</h3>
+                    <div class="price-val">1.5% <span>/<span data-i18n="price_mo">yatırımdan</span></span></div>
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_p_f1">Limitsiz yatırım</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_p_f2">1.5% Platforma komissiyası</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_p_f3">Canlı kamera izləməsi</span></li>
+                        <li><i class="fa-solid fa-check"></i> VIP Dəstək</li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width:100%;" data-i18n="btn_choose">Seç</button>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
+                    <h3 data-i18n="price_v_title">Fermer Üçün</h3>
+                    <div class="price-val">5% <span>/satışdan</span></div>
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_v_f1">Pulsuz qeydiyyat</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_v_f2">Məhsul satıldıqdan sonra komissiya</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="price_v_f3">Aqronom dəstəyi</span></li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;" data-i18n="btn_start">Başla</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom:20px; font-size:1.5rem;"><i class="fa-solid fa-seedling"></i> İnvestFermer</a>
+                    <p style="color:var(--text-secondary); margin-bottom:20px;">Kənd təsərrüfatına gələcəyin investisiyası.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="nav_projects">Layihələr</h3>
+                    <a href="#" data-i18n="drop_1">Meyvə Bağları</a>
+                    <a href="#" data-i18n="drop_2">İstixanalar</a>
+                    <a href="#" data-i18n="drop_3">Heyvandarlıq</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Platforma</h3>
+                    <a href="#about" data-i18n="nav_about">Haqqımızda</a>
+                    <a href="#pricing" data-i18n="nav_pricing">Qiymətlər</a>
+                    <a href="#">Məxfilik Siyasəti</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Əlaqə</h3>
+                    <a href="mailto:info@investfermer.az">info@investfermer.az</a>
+                    <a href="tel:+994500000000">+994 50 000 00 00</a>
+                    <a href="#">Bakı, Azərbaycan</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 İnvestFermer. Bütün hüquqlar qorunur.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ULTRA PREMIUM 3D MOTION SPLIT SCREEN AUTH MODAL -->
+    <div class="modal-overlay" id="auth-modal" onclick="if(event.target === this) closeAuthModal()">
+        <div class="auth-split-box">
+            
+            <!-- Left Side Image -->
+            <div class="auth-image-side" style="background: url('https://images.unsplash.com/photo-1505471768190-275e2ad7b3f9?auto=format&fit=crop&w=800&q=80') center/cover;">
+                <div class="auth-img-text">
+                    <h2 data-i18n="auth_welcome">İnvestFermer-ə xoş gəldiniz</h2>
+                    <p>Bol məhsullu gələcəyə bizimlə addımlayın.</p>
+                </div>
+            </div>
+
+            <!-- Right Side Form -->
+            <div class="auth-form-side">
+                <button class="auth-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+                
+                <h3 class="auth-title" data-i18n="auth_header">Daxil ol və ya qeydiyyatdan keç</h3>
+                
+                <div class="auth-switch-tabs">
+                    <button class="auth-tab-btn active" onclick="switchAuthTab('login')" id="tab-login" data-i18n="nav_login">Daxil Ol</button>
+                    <button class="auth-tab-btn" onclick="switchAuthTab('register')" id="tab-register">Qeydiyyat</button>
+                </div>
+
+                <div class="auth-forms-wrapper">
+                    <!-- Login Form -->
+                    <form id="form-login" class="auth-form-view active" onsubmit="submitAuth(event, 'login')">
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" class="auth-input" placeholder="E-poçt" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" class="auth-input" placeholder="Şifrə" required>
+                        </div>
+                        <p style="font-size: 0.8rem; color:var(--text-secondary); margin-bottom: 20px; line-height: 1.5;" data-i18n="auth_terms">
+                            Zəng edəcəyik və ya sizə SMS-lə nömrənin təsdiqlənmə kodunu göndərəcəyik.
+                        </p>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding:15px; font-size:1.1rem;" data-i18n="btn_continue">Davam et</button>
+                        
+                        <div style="display:flex; align-items:center; margin:20px 0;">
+                            <hr style="flex:1; border:none; border-top:1px solid var(--glass-border);">
+                            <span style="padding:0 10px; color:var(--text-secondary); font-size:0.9rem;" data-i18n="auth_or">və ya</span>
+                            <hr style="flex:1; border:none; border-top:1px solid var(--glass-border);">
+                        </div>
+
+                        <div class="social-login-mini">
+                            <button type="button" class="social-mini-btn"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google</button>
+                            <button type="button" class="social-mini-btn"><i class="fa-brands fa-apple"></i> Apple</button>
+                        </div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="form-register" class="auth-form-view" onsubmit="submitAuth(event, 'register')">
+                        <div class="input-group">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" class="auth-input" placeholder="Ad və Soyad" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" class="auth-input" placeholder="E-poçt" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" class="auth-input" placeholder="Şifrə yarat" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding:15px; font-size:1.1rem; margin-top:10px;">Qeydiyyatdan Keç</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
